@@ -1,0 +1,47 @@
+name: MBQuickDemo
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  MBQuickDemo:
+    type: application
+    platform: iOS
+    sources: [MBQuickDemo]
+    configFiles:
+      Debug: Config/Base.xcconfig
+      Release: Config/Base.xcconfig
+    settings:
+      base:
+        PRODUCT_NAME: MBQuickDemo
+        SWIFT_VERSION: "5.0"
+        ENABLE_TESTABILITY: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.mbquickdemo
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: MBQuickDemo/MBQuickDemo.entitlements
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+  MBQuickDemoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [MBQuickDemoTests]
+    settings:
+      base:
+        PRODUCT_NAME: MBQuickDemoTests
+        SWIFT_VERSION: "5.0"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/MBQuickDemo.app/MBQuickDemo"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+    dependencies:
+      - target: MBQuickDemo
+schemes:
+  MBQuickDemo:
+    build:
+      targets: { MBQuickDemo: all }
+    test:
+      targets: [MBQuickDemoTests]
+      parallelizable: false
