@@ -1,0 +1,8 @@
+// Base.xcconfig — committed defaults for every build.
+// API_BASE_URL is the placeholder used until Secrets.local.xcconfig
+// (gitignored, written by setup.sh) overrides it with a real host.
+API_BASE_URL = http:/$()/localhost:8080
+
+#include? "Secrets.local.xcconfig"
+
+INFOPLIST_KEY_API_BASE_URL = $(API_BASE_URL)
